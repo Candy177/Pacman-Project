@@ -23,10 +23,8 @@ class Player(actor):
     def __init__(self, walls):
         super(). __init__()
         self.showturtle()
-        self.shape(name = "circle")
-        self.shapesize(1.4)
-        self.pencolor("white")
-        self.fillcolor("yellow")
+        self.shape(name = "assets/pac.gif")
+        
         self.state = "stop"
         self.move_speed = player_move_speed
         self.lives = 3
@@ -35,6 +33,7 @@ class Player(actor):
 
 
     def move(self):
+        self.change_shape_directon()
         if self.state != "stop":
             self.forward(distance = self.move_speed)
 
@@ -112,6 +111,18 @@ class Player(actor):
         self.state = "move"
     def reset_speed(self):
         self.move_speed=player_move_speed
+    def change_shape_directon(self):
+        if self.state != "stop":
+            if self.get_heading() == 0:
+                self.shape("assets/right.gif")
+            elif self.get_heading() == 180:
+                self.shape("assets/left.gif")
+            elif self.get_heading() == 90:
+                self.shape("assets/up.gif")
+            elif self.get_heading() == 270:
+                self.shape("assets/down.gif")
+        else:
+            self.shape("assets/pac.gif")
 class enemy(actor):
     def __init__(self, start_x,start_y,walls,algorithm="astar"):
         super().__init__()
@@ -119,10 +130,9 @@ class enemy(actor):
         self.algorithm = algorithm
         self.path = []
         self.showturtle()
-        self.shape("circle")
-        self.shapesize(1.4)
-        self.pencolor("white")
-        self.fillcolor("red")
+        
+        
+        
         self.goto(start_x,start_y)
         self.state= "move"
         self.walls=walls
@@ -137,7 +147,12 @@ class enemy(actor):
             return
 
         if self.counter % 20 == 0 or not self.path:
-            new_path = self.bfs(start, goal) if self.algorithm == "bfs" else self.astar(start, goal)
+            if self.algorithm == "bfs":
+                new_path = self.bfs(start, goal)
+            elif self.algorithm == "dfs":
+                new_path = self.dfs(start, goal)
+            else:
+                new_path = self.astar(start, goal)
 
             if new_path:
                 self.path = new_path
@@ -264,6 +279,28 @@ class enemy(actor):
                 if n not in parents:
                     parents[n] = current
                     queue.append(n)
+
+        return []
+
+    # DFS
+    def dfs(self, start, goal):
+        stack = [(start, [])]
+        visited = set()
+
+        while stack:
+            current, path = stack.pop()
+
+            if current == goal:
+                return path
+
+            if current in visited:
+                continue
+
+            visited.add(current)
+
+            for n in self.get_neighbors(current):
+                if n not in visited:
+                    stack.append((n, path + [n]))
 
         return []
 

@@ -1,7 +1,7 @@
 cel_size=30
 scr_wid=1000
 scr_hi=850
-grid_rows= scr_hi//cel_size
+grid_rows= scr_hi//cel_size 
 grid_cols= scr_wid//cel_size
 row_margin=(scr_wid-(cel_size*grid_cols))/2
 col_margin=(scr_hi-(cel_size*grid_rows))/2

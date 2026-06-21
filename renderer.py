@@ -1,3 +1,4 @@
+
 import turtle
 from cons import cel_size, scr_wid, scr_hi
 from mazes import calc_maze , maze_level_1
@@ -14,10 +15,8 @@ class Pen(turtle.Turtle):
 class Wall(Pen):
     def __init__(self) ->None:
         super().__init__()
-        self.shape("square")
-        self.shapesize(1.2)
-        self.pencolor("white")
-        self.fillcolor("dodger blue")
+        self.shape("assets/wall.gif")
+        
 
     def draw(self) ->None:
         for x,y in self.walls:
@@ -45,7 +44,7 @@ class Powerup(Pen):
         self.shape(name="circle")
         self.shapesize(0.8,0.8)
         self.pencolor("white")
-        self.fillcolor("red")
+        self.fillcolor("#d0ffa3")
         self.stamps={}
 
     def draw(self) ->None:
